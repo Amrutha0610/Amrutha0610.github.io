@@ -1,0 +1,29 @@
+[
+  {
+    "name": "aws-serverless-data-lake",
+    "description": "Portfolio project: serverless data lake with S3, Glue, Athena and Redshift, with safe reruns, late corrections and data validation. Runs locally without AWS.",
+    "language": "Python",
+    "html_url": "https://github.com/Amrutha0610/aws-serverless-data-lake",
+    "pushed_at": "2026-12-26T01:05:22Z",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "real-time-financial-data-pipeline",
+    "description": "Portfolio project: streaming card payments with Kafka, Spark Structured Streaming and PostgreSQL, with deduplication, late events, fraud alerts and failure recovery.",
+    "language": "Python",
+    "html_url": "https://github.com/Amrutha0610/real-time-financial-data-pipeline",
+    "pushed_at": "2026-12-25T22:36:30Z",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "enterprise-azure-databricks-lakehouse",
+    "description": "Medallion lakehouse with CDC, SCD2, schema evolution and data quality gates, built with PySpark and Delta Lake. Portfolio project using synthetic data.",
+    "language": "Python",
+    "html_url": "https://github.com/Amrutha0610/enterprise-azure-databricks-lakehouse",
+    "pushed_at": "2026-12-25T21:40:59Z",
+    "fork": false,
+    "archived": false
+  }
+]

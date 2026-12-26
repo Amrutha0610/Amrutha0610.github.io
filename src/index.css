@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --color-ground: #0b1719;
+  --color-deep: #071012;
+  --color-panel: #112225;
+  --color-raised: #193035;
+  --color-line: #29454a;
+  --color-ink: #eef3ee;
+  --color-soft: #a9bdbb;
+  --color-accent: #ffa07a;
+  --color-teal: #7cc7bd;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: max(20px, 4vw);
+  }
+  /* The moving dashes between pipeline stages. */
+  .link-down::after,
+  .link-side::before {
+    content: "";
+    position: absolute;
+    background-size: 2px 10px;
+    animation: flow-down 0.9s linear infinite;
+  }
+  .link-down::after {
+    left: 26px;
+    top: 100%;
+    width: 2px;
+    height: 20px;
+    background-image: linear-gradient(var(--color-teal) 60%, transparent 0);
+  }
+  .link-side::before {
+    right: 100%;
+    top: 50%;
+    height: 2px;
+    width: 20px;
+    background-size: 10px 2px;
+    background-image: linear-gradient(90deg, var(--color-accent) 60%, transparent 0);
+    animation-name: flow-side;
+  }
+  .swap {
+    animation: swap 0.3s ease-out;
+  }
+  dialog[open] {
+    animation: swap 0.25s ease-out;
+  }
+}
+@keyframes flow-down {
+  to {
+    background-position: 0 10px;
+  }
+}
+@keyframes flow-side {
+  to {
+    background-position: 10px 0;
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
