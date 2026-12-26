@@ -47,5 +47,14 @@ export const certifications: { name: string; url?: string; link?: string }[] = [
     url: "https://coursera.org/share/aedf5bb2213bba2be948ff53e3ed1ef9",
     link: "View on Coursera",
   },
-  { name: "PCAP: Programming Essentials in Python" },
+  {
+    name: "PCAP: Programming Essentials in Python (course), Cisco Networking Academy",
+    url: "./certificates/programming-essentials-in-python.pdf",
+    link: "View certificate",
+  },
+  {
+    name: "Second prize, Mega Online Coding Contest, Covenant Skilling Academy, May 2022",
+    url: "./certificates/coding-contest-second-prize.jpg",
+    link: "View certificate",
+  },
 ];

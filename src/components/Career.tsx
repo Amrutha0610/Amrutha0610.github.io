@@ -73,7 +73,7 @@ export function About() {
             </ul>
           </div>
           <div>
-            <h3 className="text-xl font-bold">Certifications</h3>
+            <h3 className="text-xl font-bold">Certifications and awards</h3>
             <ul className="mt-4 grid gap-4">
               {certifications.map((c) => (
                 <li key={c.name}>
