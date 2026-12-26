@@ -1,3 +1,5 @@
+declare const __RESUME_VERSION__: string; // set in vite.config.ts
+
 export const profile = {
   name: "Amrutha Damera",
   title: "Data Engineer",
@@ -6,7 +8,7 @@ export const profile = {
   githubUser: "Amrutha0610",
   github: "https://github.com/Amrutha0610",
   linkedin: "https://www.linkedin.com/in/amrutha-damera/",
-  resume: "./Amrutha_Damera_Resume.pdf",
+  resume: `./Amrutha_Damera_Resume.pdf?v=${__RESUME_VERSION__}`,
   intro:
     "I build batch and real-time pipelines that turn raw banking and healthcare data into tables people can rely on. My work covers ETL and ELT, cloud data platforms, analytics, and AI tools that speed up data work.",
 };
