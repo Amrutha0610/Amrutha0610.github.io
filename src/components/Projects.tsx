@@ -12,7 +12,7 @@ export function Projects() {
     <Section
       id="projects"
       title="Featured projects"
-      intro="Each project takes deliberately messy data through a full pipeline, then checks the result against a separate calculation. All of them run on one computer from the instructions in the repository."
+      intro="Each project takes messy data through a full pipeline, then checks the result against a separate calculation. All of them run on one computer from the instructions in the repository."
     >
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
         {[null, ...used].map((c) => (

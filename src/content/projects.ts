@@ -23,6 +23,8 @@ export interface Project {
   id: string;
   name: string;
   short: string;
+  /** What the project runs on. Synthetic data unless stated. */
+  data?: string;
   categories: Category[];
   summary: string;
   problem: string;
@@ -212,5 +214,59 @@ warehouse facts          1994    1994  ok`,
     },
     scope: "Tested against simulated AWS services on a few thousand synthetic rows. It has not been deployed to a live AWS account.",
     repo: `${github}/aws-serverless-data-lake`,
+  },
+  {
+    id: "hospital-cost-quality",
+    name: "Hospital cost and quality",
+    short: "Hospital costs",
+    data: "public Medicare data",
+    categories: ["Data engineering", "Analytics and visualization"],
+    summary: "Public Medicare data flows through Python, PostgreSQL and dbt into a Power BI report that compares what hospitals are paid with how often their patients return.",
+    problem: "Hospitals treat different mixes of patients, so raw averages mislead. A fair comparison has to match each hospital with peers for the same procedures.",
+    result: { value: "0.002 correlation", label: "between Medicare payments and readmission results across 2,788 hospitals: higher payments did not go with better results" },
+    tech: ["Python", "PostgreSQL", "dbt", "SQL", "Power BI", "DAX", "GitHub Actions"],
+    highlights: [
+      "145,879 rows of 2024 payments covering $90.9 billion, with totals that match before and after modeling",
+      "A cost index that compares each hospital with others in its state for the same mix of procedures",
+      "A four-page Power BI report with drill-through to a single hospital",
+    ],
+    stages: [
+      { title: "Medicare data", detail: "One API and two CSV files" },
+      { title: "Python", detail: "Loads each year in one transaction" },
+      { title: "PostgreSQL raw", detail: "Everything kept as text" },
+      { title: "dbt star schema", detail: "Three dimensions, two fact tables", side: { title: "Data tests", detail: "24 checks per build" } },
+      { title: "Power BI", detail: "Four pages, seven measures" },
+    ],
+    details: [
+      { title: "Comparing like with like", text: "Each hospital is measured against others in its state for the same procedure groups. It is left out of its own average, and groups with fewer than three peers are skipped." },
+      { title: "Missing is not zero", text: "Medicare hides small numbers behind text such as “Too Few to Report”. These stay missing, because counting them as zero would make small hospitals look better than they are." },
+      { title: "A flag that is not oversold", text: "240 hospitals combine high payments with worse readmissions, but chance alone would give about 251. The report says so, instead of presenting them as a list of bad hospitals." },
+      { title: "How it is tested", text: "A made-up dataset with a known answer runs through the whole pipeline on every push. It must give the right cost index and flag exactly one hospital." },
+    ],
+    code: {
+      file: "dbt/models/marts/mart_hospital_year.sql",
+      caption: "Compare each hospital with its peers, leaving it out of their average",
+      text: `with_peers as (
+    select
+        *,
+        count(*) over peers - 1 as peer_hospitals,
+        sum(total_payment) over peers - total_payment as peer_payment,
+        sum(discharges) over peers - discharges as peer_discharges
+    from costs
+    window peers as (partition by state, drg_code, year)
+),`,
+    },
+    evidence: {
+      kind: "terminal",
+      title: "Readmissions by payment level, 2024",
+      text: `payment level   hospitals  cost index  readmission ratio
+lowest quarter        697       0.805             0.9993
+second                697       0.899             1.0002
+third                 697       0.986             1.0020
+highest quarter       697       1.263             0.9974`,
+      caption: "Query results on real Medicare data. A ratio of 1 means as many readmissions as expected.",
+    },
+    scope: "Runs on one computer, and two of the three source files are downloaded by hand. Payments include adjustments for local wages, teaching and low-income patients, so a high index is a reason to look closer, not proof of waste. The results show association, not cause.",
+    repo: `${github}/hospital-cost-quality`,
   },
 ];

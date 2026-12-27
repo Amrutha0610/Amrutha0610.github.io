@@ -79,7 +79,7 @@ function PipelineTabs() {
       <div id="pipeline-panel" role="tabpanel" aria-labelledby={`tab-${chosen}`} key={project.id} className="swap mt-5">
         <Pipeline stages={project.stages} label={`How the ${project.name} works`} />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4">
-          <span className="text-sm text-soft">Personal project, synthetic data</span>
+          <span className="text-sm text-soft">Personal project, {project.data ?? "synthetic data"}</span>
           <a href={`#${project.id}`} className="flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">
             Explore this project <ArrowRight size={17} aria-hidden="true" />
           </a>
