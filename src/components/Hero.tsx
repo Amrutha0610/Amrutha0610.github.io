@@ -70,7 +70,7 @@ function PipelineTabs() {
             aria-controls="pipeline-panel"
             tabIndex={i === chosen ? 0 : -1}
             onClick={() => setChosen(i)}
-            className={`min-h-11 flex-1 rounded-md px-2 text-[15px] leading-tight font-semibold transition-colors ${i === chosen ? "bg-raised text-ink" : "text-soft hover:text-ink"}`}
+            className={`min-h-11 flex-1 rounded-md px-1 text-[13px] leading-tight sm:px-2 sm:text-[15px] font-semibold transition-colors ${i === chosen ? "bg-raised text-ink" : "text-soft hover:text-ink"}`}
           >
             {p.short}
           </button>
