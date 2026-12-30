@@ -16,7 +16,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg text-soft">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#projects" look="solid">View projects</ButtonLink>
+            <ButtonLink href="#experience" look="solid">View experience</ButtonLink>
             <ButtonLink href={profile.resume} download><FileDown size={18} aria-hidden="true" /> Download resume</ButtonLink>
             <ButtonLink href="#contact"><Mail size={18} aria-hidden="true" /> Contact me</ButtonLink>
           </div>

@@ -1,6 +1,6 @@
 # Portfolio website
 
-The portfolio of Amrutha Damera, Data Engineer. Built with React, TypeScript, Tailwind CSS and Vite.
+The portfolio of Amrutha Damera, Data Engineer and Data Analyst. Built with React, TypeScript, Tailwind CSS and Vite.
 The page is rendered to HTML at build time, so it loads fast and search engines can read it.
 
 ## Run it
@@ -18,17 +18,19 @@ npm run preview    # serves dist/ the way visitors will see it
 
 | To change | Edit |
 |---|---|
-| Introduction, About, education, certifications, links | `src/content/profile.ts` |
+| Introduction, strengths, About, education, certifications, links | `src/content/profile.ts` |
 | Jobs | `src/content/experience.ts` |
 | Skills | `src/content/skills.ts` |
 | Featured projects | `src/content/projects.ts` |
+| SQL analyses and machine learning coursework | `src/content/analyses.ts` |
 | Resume | Replace `public/Amrutha_Damera_Resume.pdf`, keeping the name |
 | Page title and search description | `index.html` |
 
 **New repositories** appear under "All public repositories" by themselves. The browser asks GitHub's
 public API for the list. If that fails, visitors see the list saved at the last build. No token is
-ever sent to the browser. To feature a repository, copy an entry in `src/content/projects.ts`. A new
-category, such as "AI/ML and automation", gets its filter as soon as a project uses it.
+ever sent to the browser. To feature a repository, copy an entry in `src/content/projects.ts` and
+choose its category, which decides its group and filter.
+
 
 ## Deploy to GitHub Pages
 

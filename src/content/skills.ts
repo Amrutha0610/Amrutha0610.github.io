@@ -1,11 +1,9 @@
 /** Skills come from the resume or a public project. `where` tells a recruiter where they were used. */
 export const skills: { group: string; items: string[]; where: string }[] = [
-  { group: "Programming", items: ["Python", "SQL", "PySpark", "T-SQL", "Pandas", "NumPy"], where: "Python and SQL in every role, PySpark at Fifth Third Bank" },
-  { group: "Data engineering", items: ["Airflow", "ETL / ELT", "Batch and streaming", "Change data capture", "Dimensional modeling", "Data quality gates"], where: "Fifth Third Bank, Experian Health, and the projects" },
-  { group: "Big data and streaming", items: ["Apache Spark", "Structured Streaming", "Databricks", "Delta Lake", "Kafka", "Kinesis"], where: "Fifth Third Bank, Experian Health, and the projects" },
-  { group: "Cloud", items: ["AWS Glue", "Amazon S3", "Redshift", "Azure Databricks", "Azure OpenAI"], where: "Experian Health (AWS) and Fifth Third Bank (Azure)" },
-  { group: "Databases and warehousing", items: ["Snowflake", "PostgreSQL", "MySQL", "SQL Server", "Redshift"], where: "All three roles" },
-  { group: "Analytics and BI", items: ["Power BI", "DAX", "Tableau"], where: "10+ dashboards and reports at VMK, and reporting data since" },
-  { group: "AI and machine learning", items: ["Azure OpenAI", "MCP-based agents", "RAG", "LLM integration", "Scikit-learn", "NLP"], where: "Fifth Third Bank and Experian Health" },
-  { group: "Engineering tools", items: ["Git", "GitHub Actions", "Docker", "Terraform", "pytest", "Grafana"], where: "The public projects" },
+  { group: "Data engineering", items: ["Python", "SQL", "PySpark", "Airflow", "Kafka", "Structured Streaming", "ETL / ELT", "Data pipelines", "Data warehousing", "Dimensional modeling", "Data quality", "SSIS", "dbt"], where: "All three roles. dbt in a personal project" },
+  { group: "Data analytics", items: ["Advanced SQL", "Exploratory data analysis", "Data visualization", "Power BI", "DAX", "Tableau", "Reporting", "Business intelligence", "Statistical analysis", "Pandas", "NumPy", "Excel"], where: "All three roles. Statistical analysis in a personal project" },
+  { group: "Cloud and data platforms", items: ["AWS", "Azure", "Snowflake", "Databricks", "Delta Lake", "AWS Glue", "Amazon S3", "Kinesis", "Azure Data Factory"], where: "Fifth Third Bank and Experian Health. Data Factory in a personal project" },
+  { group: "Databases", items: ["MySQL", "PostgreSQL", "Snowflake", "Redshift", "SQL Server"], where: "All three roles" },
+  { group: "AI and machine learning", items: ["Generative AI", "AI-assisted SQL", "MCP-based AI agents", "Azure OpenAI", "RAG", "Machine learning fundamentals", "Scikit-learn", "NLP"], where: "Fifth Third Bank and Experian Health" },
+  { group: "Engineering tools", items: ["Git", "CI/CD", "GitHub Actions", "Docker", "Terraform", "pytest", "Grafana"], where: "Git and CI/CD at work, the rest in the public projects" },
 ];

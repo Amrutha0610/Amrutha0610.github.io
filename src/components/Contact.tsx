@@ -16,12 +16,12 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" title="Get in touch" intro="I’m interested in data engineering roles, and in work that combines it with analytics, cloud platforms or AI. Email is the best way to reach me.">
+    <Section id="contact" title="Get in touch" intro="I’m interested in Data Engineer, Data Analyst and Analytics Engineer roles. Email is the best way to reach me.">
       <p className="mt-8 text-[22px] font-bold break-words sm:text-[40px]">
         <a href={`mailto:${profile.email}`} className="text-accent hover:underline">{profile.email}</a>
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <ButtonLink href={`mailto:${profile.email}?subject=Data%20Engineer%20role`} look="solid"><Mail size={18} aria-hidden="true" /> Send an email</ButtonLink>
+        <ButtonLink href={`mailto:${profile.email}?subject=Data%20role`} look="solid"><Mail size={18} aria-hidden="true" /> Send an email</ButtonLink>
         <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-raised px-5 font-semibold transition-colors hover:bg-line">
           {note === "Email address copied" ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />} Copy address
         </button>

@@ -2,13 +2,7 @@
  * Featured projects. To add one, copy an entry, fill it in from the repository's README and give it
  * at least one category. A category's filter appears as soon as a project uses it.
  */
-export const categories = [
-  "Data engineering",
-  "Cloud data engineering",
-  "Big data and distributed processing",
-  "Analytics and visualization",
-  "AI/ML and automation",
-] as const;
+export const categories = ["Data engineering", "Data analytics"] as const;
 export type Category = (typeof categories)[number];
 
 export interface Stage {
@@ -26,6 +20,8 @@ export interface Project {
   /** What the project runs on. Synthetic data unless stated. */
   data?: string;
   categories: Category[];
+  /** What data the project uses, how much of it, and whether it is real or synthetic. */
+  dataset: string;
   summary: string;
   problem: string;
   result: { value: string; label: string };
@@ -49,7 +45,8 @@ export const projects: Project[] = [
     id: "real-time-financial-data-pipeline",
     name: "Real-time financial data pipeline",
     short: "Payments stream",
-    categories: ["Data engineering", "Big data and distributed processing", "Analytics and visualization"],
+    categories: ["Data engineering"],
+    dataset: "Synthetic card payments: 6,039 in 30 simulated minutes, with planted duplicates, late events, bad messages and fraud patterns.",
     summary: "Card payments flow through Kafka and Spark into PostgreSQL, where each one is stored once and suspicious activity is flagged.",
     problem: "Payment events arrive twice, late or malformed, and any part of the system can stop. Counting a payment twice or losing one is not acceptable.",
     result: { value: "12,078 of 12,078", label: "payments stored exactly once in a drill that killed the stream and stopped the database for 20 seconds" },
@@ -100,7 +97,8 @@ retry(attempt, self.settings.sink_max_wait_seconds)`,
     id: "enterprise-azure-databricks-lakehouse",
     name: "Azure Databricks lakehouse",
     short: "Lakehouse",
-    categories: ["Data engineering", "Cloud data engineering", "Big data and distributed processing"],
+    categories: ["Data engineering"],
+    dataset: "Synthetic daily change files for customers, products, orders and order items, in JSON and CSV, with planted defects.",
     summary: "A Bronze, Silver and Gold lakehouse that loads a retailer’s daily changes and produces revenue tables that must reconcile.",
     problem: "Source systems resend events, deliver them late and change columns without notice. Analysts still need daily revenue they can trust.",
     result: { value: "To the cent", label: "daily revenue must match a separate calculation from the raw files, or the tests fail" },
@@ -159,7 +157,8 @@ C00005           2  AU > DE`,
     id: "aws-serverless-data-lake",
     name: "AWS serverless data lake",
     short: "Data lake",
-    categories: ["Data engineering", "Cloud data engineering", "Big data and distributed processing"],
+    categories: ["Data engineering"],
+    dataset: "Synthetic parcel files: 1,994 shipments and 6,923 tracking scans over five days, with late, repeated and corrected rows.",
     summary: "Daily files from parcel depots become on-time delivery reports, using S3, Glue, Athena and Redshift defined in Terraform.",
     problem: "Scans arrive days late, files are sent twice, and a correction can move a row to another date after it has been published.",
     result: { value: "6 of 6 checks", label: "matched an independent calculation, comparing table contents and not only row counts" },
@@ -220,7 +219,8 @@ warehouse facts          1994    1994  ok`,
     name: "Hospital cost and quality",
     short: "Hospital costs",
     data: "public Medicare data",
-    categories: ["Data engineering", "Analytics and visualization"],
+    categories: ["Data analytics"],
+    dataset: "Real public Medicare data for 2024: 145,879 rows of payments, plus hospital information and readmission results.",
     summary: "Public Medicare data flows through Python, PostgreSQL and dbt into a Power BI report that compares what hospitals are paid with how often their patients return.",
     problem: "Hospitals treat different mixes of patients, so raw averages mislead. A fair comparison has to match each hospital with peers for the same diagnosis groups.",
     result: { value: "0.002 correlation", label: "between Medicare payments and readmission results across 2,788 hospitals: higher payments did not go with better results" },

@@ -2,7 +2,7 @@ declare const __RESUME_VERSION__: string; // set in vite.config.ts
 
 export const profile = {
   name: "Amrutha Damera",
-  title: "Data Engineer",
+  title: "Data Engineer and Data Analyst",
   location: "Austin, Texas",
   email: "amruthanaidu279@gmail.com",
   githubUser: "Amrutha0610",
@@ -10,22 +10,22 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/amrutha-damera/",
   resume: `./Amrutha_Damera_Resume.pdf?v=${__RESUME_VERSION__}`,
   intro:
-    "I build batch and real-time pipelines that turn raw banking and healthcare data into tables people can rely on. My work covers ETL and ELT, cloud data platforms, analytics, and AI tools that speed up data work.",
+    "I build batch and real-time pipelines for banking and healthcare data, and I analyze what comes out of them. That covers cloud data platforms, advanced SQL and Python, exploratory analysis, and Power BI dashboards that turn raw data into findings people can act on.",
 };
 
 /** Figures from the resume. Each one names where it comes from. */
 export const highlights = [
-  { value: "~2M", label: "records moved daily through credit risk data flows", where: "Fifth Third Bank" },
+  { value: "~2M", label: "records processed daily by automated pipelines", where: "Fifth Third Bank" },
   { value: "40+", label: "curated datasets in Snowflake and Databricks", where: "Fifth Third Bank" },
-  { value: "20+", label: "risk and reporting stakeholders with self-service data", where: "Fifth Third Bank" },
-  { value: "5 years", label: "in data engineering and analytics", where: "Banking, healthcare and IT" },
+  { value: "10+", label: "Power BI dashboards and reports", where: "VMK IT Solutions" },
+  { value: "4+ years", label: "in data engineering and analytics", where: "Banking, healthcare and IT" },
 ];
 
 export const about = [
   "I started out as a data analyst in Hyderabad, writing SQL and building Power BI reports. A lot of that job was cleaning up data before anyone could use it, and over time my work moved upstream, into the pipelines that produce it.",
   "Since then I have built claims and eligibility pipelines on AWS at Experian Health, where the data is protected by HIPAA, and credit risk pipelines at Fifth Third Bank. I also completed a master’s degree in computer science at Texas State University.",
   "One problem at the bank shows how I work. A credit risk report stopped matching. I traced it back through three layers to a source that had quietly changed its schema, fixed the transformation, reloaded the affected data, and then added checks so the pipeline would catch the same thing itself next time.",
-  "The areas I want to keep going deeper in are cloud platforms, distributed processing, and putting AI to practical use in data work, with a person checking what it produces.",
+  "I like working on both sides: a dashboard is only as good as the pipeline behind it, and a pipeline only matters if someone can act on what comes out. The areas I want to keep going deeper in are cloud platforms, distributed processing, and putting AI to practical use in data work, with a person checking what it produces.",
 ];
 
 export const education = [
@@ -48,7 +48,7 @@ export const certifications: { name: string; url?: string; link?: string }[] = [
     link: "View on Coursera",
   },
   {
-    name: "PCAP: Programming Essentials in Python (course), Cisco Networking Academy",
+    name: "PCAP: Programming Essentials in Python, Cisco Networking Academy",
     url: "./certificates/programming-essentials-in-python.pdf",
     link: "View certificate",
   },

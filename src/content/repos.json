@@ -1,7 +1,25 @@
 [
   {
+    "name": "Amrutha0610.github.io",
+    "description": null,
+    "language": "TypeScript",
+    "html_url": "https://github.com/Amrutha0610/Amrutha0610.github.io",
+    "pushed_at": "2026-12-27T21:56:56Z",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "hospital-cost-quality",
+    "description": "Portfolio project: do hospitals that Medicare pays more deliver better results? CMS data through Python, PostgreSQL and dbt to a Power BI report, with data tests.",
+    "language": "Python",
+    "html_url": "https://github.com/Amrutha0610/hospital-cost-quality",
+    "pushed_at": "2026-12-27T21:56:49Z",
+    "fork": false,
+    "archived": false
+  },
+  {
     "name": "aws-serverless-data-lake",
-    "description": "Portfolio project: serverless data lake with S3, Glue, Athena and Redshift, with safe reruns, late corrections and data validation. Runs locally without AWS.",
+    "description": "Portfolio project: serverless data lake with S3, Glue, Athena and Redshift, with safe reruns, late corrections and data validation. Runs locally without AWS",
     "language": "Python",
     "html_url": "https://github.com/Amrutha0610/aws-serverless-data-lake",
     "pushed_at": "2026-12-26T01:05:22Z",
@@ -10,7 +28,7 @@
   },
   {
     "name": "real-time-financial-data-pipeline",
-    "description": "Portfolio project: streaming card payments with Kafka, Spark Structured Streaming and PostgreSQL, with deduplication, late events, fraud alerts and failure recovery.",
+    "description": "Portfolio project: streaming card payments with Kafka, Spark Structured Streaming and PostgreSQL, with deduplication, late events, fraud alerts and failure recovery",
     "language": "Python",
     "html_url": "https://github.com/Amrutha0610/real-time-financial-data-pipeline",
     "pushed_at": "2026-12-25T22:36:30Z",

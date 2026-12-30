@@ -4,9 +4,10 @@ import { profile } from "../content/profile";
 import { ButtonLink } from "./ui";
 
 const links = [
-  ["projects", "Projects"],
   ["experience", "Experience"],
   ["skills", "Skills"],
+  ["projects", "Projects"],
+  ["education", "Education"],
   ["about", "About"],
   ["contact", "Contact"],
 ] as const;
@@ -39,7 +40,7 @@ export function Header() {
         <nav
           id="site-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} order-last w-full flex-col pb-3 md:order-none md:flex md:w-auto md:flex-row md:pb-0`}
+          className={`${open ? "flex" : "hidden"} order-last w-full flex-col pb-3 lg:order-none lg:flex lg:w-auto lg:flex-row lg:pb-0`}
         >
           {links.map(([id, text]) => (
             <a
@@ -47,7 +48,7 @@ export function Header() {
               href={`#${id}`}
               onClick={() => setOpen(false)}
               aria-current={active === id ? "location" : undefined}
-              className={`flex min-h-11 items-center rounded-md text-base transition-colors hover:text-ink md:px-3 ${active === id ? "text-accent" : "text-soft"}`}
+              className={`flex min-h-11 items-center rounded-md text-base transition-colors hover:text-ink lg:px-3 ${active === id ? "text-accent" : "text-soft"}`}
             >
               {text}
             </a>
@@ -62,7 +63,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="grid size-11 place-items-center rounded-lg bg-raised md:hidden"
+          className="grid size-11 place-items-center rounded-lg bg-raised lg:hidden"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
